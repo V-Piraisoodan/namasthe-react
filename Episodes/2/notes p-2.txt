@@ -1,5 +1,7 @@
 -- here in this 2nd ebisode PART 2 ---
 
+--how to run "npx parcel index.html"
+
 // npx vs npm
 - npm is used to install the packages.
 - npx is used to executes the packages.
@@ -11,3 +13,61 @@
 - why the cdn method is not good way ? -- refer this (cdn la irundha naama react ah url moolama fetch pannitu varnum, athuve install panna node-modules la irunthu easya access panniklam)
 - and install the react using "npm install react"
 - now inga naama -D podala, why ? parcel ku "npm install -D parcel" nu pottom ana react ku podala why ? -- refer
+
+
+// naama cdn ku bhadhila direct ah react ah install panni use pandrom
+- here (const parent = React.createElement) intha maari cdn la naama React.createElement nu use panvom.
+- react install pannadhala indha method ah change pannanum.
+- apdi illana console la "Uncaught ReferenceError: React is not defined" intha error show agum.
+- so naame App.js file la react ah "import pannanum".
+- import React from "react" nu poduvom. here inga "react" nu irukrathu "node-modules" la irunthu varum.
+- intha name la node-modules la oru folder irukum open panni partha therium.
+
+// index.html (setup.html) intha file la irukka script la "type='module'" nu podanum - why?
+- browser indha scripts normal file ah than pakkum, ithula imports and exports work agathunu error varum.
+- so naama  <script src="./App.js"></script> ipdi podakoodathu
+-  <script type="module" src="./App.js"></script> indha maari podanum.
+- ippo intha import /export error varathu.
+- so browser idha normal script ah consider pannadhu, idha oru module ah consider pannum.
+
+// now naama enna type panni save pannalum adhu odane browser la show agum, reload panna theve illa, because of "parcel".
+
+// Parcel (keela ulla anaithum seigirathu, idha thandium neraya seiuthu )
+- Dev build pannuthu
+- Local Server make pannudhu
+- HMR = Hot module Replacement 
+- naama enna type panni save pannalum adhu odane reload agama browser la show agurathuku reason.
+- parcel uses the "File watching Algorithm" - this is written in C++.
+- parcel use pandradhala build time romba fast ah irukkum, how ?
+- parcel use pandrom, so ithu ".parcel-cache" yendra folder ah create pannum,
+- then athukulla ellathaium cache panni vachikkum,
+- so ellathaium cache panni vachikradhala build odane fast ah nadakkuthu.
+- caching - Faster Builds
+- Image optimization
+- Minification
+- Bundling
+- Compresing
+- Consistant Hashing
+- Code spilitting
+- Differential Bundling - support for old browser
+- Diagnostic
+- Error Handling
+- Https
+- Tree Shaking - remove unused code
+
+// naama "npx parcel setup.html" intha command use pandrapo enna nadakuthu ?
+- parcel development build ah genenrate pannuthu, develope pannitu adha dist folder la poduthu.
+- naama browser la pakura output ellame normal code la irunthu varathu illa athu ellame dist folder la irunthu than varuthu.
+- this is the "development build"
+
+// how to create production build
+- "npx parcel build setup.html" - intha command use panni naama create pannikalam
+- old dist ah delete pannitu intha command ah type panna production build create agidum.
+- but ithukulla 3 or some files mattum than irukum.. development build la neraya files irukum.
+- ana ithula konjam files than irukkum.
+- parcel namma normal files ah compress and minified panni dist folder la pottudum.
+- dist la romba kammi files than irukkum.
+
+// packages.json file la browerList use pannalam. why ?
+- namma app endhendha browser support/ work aganum nu nammalala configure panna mudium.
+- intha use ku naama browerList ah use panvom.

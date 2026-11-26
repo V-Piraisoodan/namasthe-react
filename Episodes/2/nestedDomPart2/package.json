@@ -1,7 +1,6 @@
 {
   "name": "nesteddompart2",
   "version": "1.0.0",
-  "main": "App.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -13,6 +12,10 @@
   },
   "dependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
-  }
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "browserslist": [
+    "last 2 versions"
+  ]
 }

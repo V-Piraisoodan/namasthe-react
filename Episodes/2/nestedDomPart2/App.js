@@ -1,3 +1,6 @@
+import React from "react";
+import ReactDOM from "react-dom/client";
+
 // ---------------------- now ippo nested dom make pannanum
 
 /*

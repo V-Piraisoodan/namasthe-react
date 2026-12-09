@@ -1,0 +1,57 @@
+// practise the inline react css
+
+// why two {{}} in style (style={{ headerStyle }}) ?
+-- const headerStyle = {
+    backgroundColor: "#f0f0f0"
+}
+-- <h1 style={headerStyle}> Title </h1>
+or
+-- <h1 style={{
+    backgroundColor: "#f0f0f0"
+}}> Title </h1>
+
+-- one is {} - this is used to write inside the js code
+-- second {} is js object. ithu "css object" nu than sollanum , but naama yeluthurathu true css properties illa react la vera mathiri css yeluthuvom.so naama js object nu solvom (yethukum refer this in online)
+-- so we used two curely braces.
+
+
+
+
+// props
+
+// what is config driven ui ?
+-- here for example we use the swigy app
+-- intha swigy we see the carosel this is show the offers
+-- this offers is based on location
+-- in chennai some offers and suggest some restaurent
+-- in mumbai, bangalore different offers and different suggestion is comes.
+-- this data is come from backend api
+-- so we config the ui based on the data
+-- this is called the config driven ui
+-- data moolama ui config pandrom
+
+
+
+
+// optional chaining (responsa?.data)
+-- (?.) itha than naama optional chaining nu soldrom
+-- Optional chaining (?.) என்றால், ஒரு object-ல உள்ள value null அல்லது undefined-ஆ இருந்தா, error (TypeError) வராம பாதுகாப்பா undefined return பண்ற shortcut.
+-- const user = { profile: { name: "Asha" } };
+user.profile?.name; // "Asha"
+user.address?.city; // undefined (error வராது)
+-- Default value வேணும்னா (??) --> const city = user?.address?.city ?? "Unknown";
+-- null, undefined-க்கு மட்டும் தான் stop ஆகும் — 0, "", false-க்கு stop ஆகாது.
+-- value assign பண்ண முடியாது (user?.name = "Asha" தப்பு).
+
+
+
+// why map la key podanum ??
+-- some cards/content having no key, when the new cards/content adding means the react rerender tha cards/content
+-- this is bad practise
+-- if we put the key means which is new key that particular cards/content only rerender
+-- otherwise 100's 1000's of cards/content rerenders unwantedly.
+-- list-ல எந்த item மாறியிருக்கு, புதுசா add ஆகியிருக்கு, இல்ல delete ஆகியிருக்குனு React சரியா அடையாளம் கண்டுகொள்ளத்தான்.
+-- List-ல ஒரு item-ஐ மட்டும் நீங்க மாத்தும்போது, key இருந்தா React முழு list-ஐயும் மறுபடியும் render பண்ணாம, அந்த ஒரு குறிப்பிட்ட item-ஐ மட்டும் update பண்ணும்.
+-- key கொடுக்கலனா (அல்லது index-ஐ key-ஆ கொடுத்தா), list-ல நடுவுல ஒரு item-ஐ delete பண்ணும்போதோ அல்லது sort பண்ணும்போதோ, input boxes-ல இருக்குற values மற்றும் component state மாறிப் போறதுக்கு வாய்ப்பு இருக்கு.
+-- naama index kudukrathu nalla practise illa (official reat docs la irukku).
+-- vera endha unique id'um iladhapo naama index use panlam.but this is not good practise.

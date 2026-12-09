@@ -1,0 +1,184 @@
+-- here in this 3rd ebisode ---
+
+// put run and build command in package.json
+- naama npx parcel setup.html nu pottuthan run pandrom.
+- idha innum fast ah easya matha mudium.
+- "package.json" la "scripts" nu oru key irukkum.
+- andha "scripts" la naama commands poduvadhan moolam adha vachi naama run pannikalam.
+- scripts la "start" nu oru command pottukalam adhula "parcel setup.html" nu pottukalam.
+- eg: scripts: { start: "parcel setup.html"}
+- idhe mathiri build kum pottukalam ("build": "parcel build setup.html"). (refer the package.json file)
+- ippo naama "npm run start" or "npm start" nu potta app run agum. (inga "run" pottalum podalanalum same than).
+- but build ku "npm run build" nu kandippa podanum."run" nu podalana work agathu.
+- naama "npm run start" nu kuduthu start panna code run agurapo 
+[> foundation@1.0.0 start
+> parcel setup.html]
+intha mathiri varum , ithula "start" script name , andha script la naama endha file run aganumnu soldramo andha file name kamikum (parcel setup.html)
+
+
+
+// React.createElement --> this is creates object --> (when rendenr) this object is convert into html Element
+- html elements are <body><head><div>etc
+- in react we using the "React.createElement" this is not create the react elements.
+- html epdi elements vachiruko andha maari react kum sila elements iruku..
+- but this "React.createElement" command is not creating the react element, this is creats the object.
+
+// here this is very complicated, so we introduce the JSX
+- the jsx is not a part of react
+- jsx is different and react is different
+- jsx and html is also not same
+- html mathiriye irukum ana ithu html illa.
+- jsx is the html like syntax.
+
+
+// naama eluthura code epdi browser ku puriuthu ? BABEL
+- namma code ah browser direct ah purinjikathu.
+- jsx ah pure js ah mathanum, pure js ah mattum tha browser purinjikum.
+- jsx ah PARCEL than js ah mathum..
+- PARCEL kulla oru special things irukku called babel..(node modules folder la pathom na intha babel irukum)
+- babel is a compiler (transpiler) (it takes jsx and converts into js)
+- It takes your JSX and turns it into standard JavaScript functions (like React.createElement() or _jsx())
+
+// jsx vs React.createElement
+- React.createElement --> gives the react Element (this is object) --> this object is render in html element
+- jsx is converted in React.createElement -> and this is gives react Element(obj) --> this object is render in html element
+
+
+//single line la yeludhanumna 
+const singleLine = <h1 id="parent">Hello World Code from JSX</h1>
+
+// multiple line la yeludhanumna use ()
+const multipleLine = (<h1
+    id="parent">
+    Hello World Code from JSX
+</h1>)
+-- () intha symbol podanum illana babel ku compile pandrapo confuse agum
+-- enga start aguthu enga mudiuthunu babel ku theriyama pogum.
+
+
+
+
+
+
+// components
+-- two type of components (class based and functional based)
+-- class based - old method
+-- functional based - new method
+
+// wht is functional component
+-- this is look like a normal js function.
+-- the name start with capital letter.
+-- it returns a react element (jsx).
+
+
+// react element vs react component
+-- const reactElement = <h1 id="parent">Hello World Code from JSX</h1>;
+-- const ReactComponent = () => <h1 id="parent">Hello World Code from JSX</h1>;
+-- react component returns react element
+
+
+// how to render react component in root
+-- root.render(<ReactComponent />)
+-- component ah render seirapo < /> intha symbol podanum
+
+
+// what is component composition
+-- oru component ah innoru component kulla use pandrathu than component composition.
+-- const FullPage = () => {
+    return (
+        <div>
+            <Title /> // here we use the another component here
+            <h1>Body</h1>
+            <h1>Footer</h1>
+        </div>
+    )
+}
+
+
+// we write the js code inside the jsx
+const number = 5;
+const Example1 = () => {
+    return (
+        <div>
+            <h1>{number}</h1>
+            <h2>total: {5 + 5}</h2>
+        </div>
+    )
+}
+root.render(<Example1 />)
+
+
+// write the reactElement into the ReactComponent
+const reactElement = <h1 id="parent">Hello World Code from JSX ReactElement</h1>;
+const Example2 = () => {
+    return (
+        <div>
+            {reactElement}
+        </div>
+    )
+}
+root.render(<Example1 />)
+
+
+// write the reactElement into the reactElement
+const element = <span>Hi Helloww</span>
+const reactElement1 = <h1 id="parent"> {element} Hello World Code from JSX ReactElement</h1>;
+const Example3 = () => {
+    return (
+        <div>
+            {reactElement2}
+        </div>
+    )
+}
+root.render(<Example1 />)
+
+
+// ----------------------------
+// write the reactcomponent into the reactElement
+const Example4 = () => {
+    return <div>Hi Hellow</div>
+}
+const reactElement3 = (
+    <div>
+        <Example4 />
+        <div id="parent"> Hello World Code from JSX ReactElement</div>
+    </div>
+);
+root.render(reactElement3)
+
+
+
+
+// sanitizing the code
+const apiData = api.getData(); -- get any data from api
+-- this api having the malciouse data or script
+-- this data/script runs into my browser and steel our information
+-- this is run insdie the jsx
+-- the jsx is more powerfull, inside the jsx the malcious data/script is won't work/run.
+-- the jsx is sanitize our data and render the data
+-- so the jsx is safely render, because this is "sanitizing the code".
+const reactElement4 = (
+    <div>
+        {apiData}
+        <div id="parent"> Hello World Code from JSX ReactElement</div>
+    </div>
+);
+root.render(reactElement4)
+
+
+
+// Many ways to Call the component
+const ReactElement4 = () => (
+    <div id="parent"> Hello World Code from JSX ReactElement</div>
+);
+
+const Example5 = () => {
+    return (
+        <div>
+            <ReactElement4 />
+            {ReactElement4()}
+            <ReactElement4></ReactElement4>
+        </div>
+    )
+}
+root.render(<Example5 />) 

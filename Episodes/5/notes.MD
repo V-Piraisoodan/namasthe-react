@@ -34,7 +34,9 @@ import Component from "path";
 - the useState() and useEffect() is most used hooks
 
 # useState
-- whenever the state Variable updates the react re-render this component.
+- whenever the state Variable updates the react re-render the particular component.
+- if inside the Header Component the setState is worked then the particular header component only re-render, not the body, footer component is re-render.
+- fulla andha component la irukka ellame re-render agum. suppose console.log yedhachi vachirundha kooda athum print agum.
 
 # Reconciliation Algorithm (React Fiber) (Refer fully - this is not real information)
 # why React is so fast ? -- this Algorithm is used to running fast

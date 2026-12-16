@@ -1,0 +1,17 @@
+# Parcel
+- Dev build
+- Local Server
+- HMR = Hot module Replacement (naama enna type panni save pannalum adhu odane reload agama browser la show agurathuku reason)
+- parcel uses the "File watching Algorithm" - this is written in C++.
+- caching - Faster Builds
+- Image optimization
+- Minification
+- Bundling
+- Compresing
+- Consistant Hashing
+- Code spilitting
+- Differential Bundling - support for old browser
+- Diagnostic
+- Error Handling
+- Https
+- Tree Shaking - remove unused code
